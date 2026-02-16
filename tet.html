@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Chúc Tết Mẹ</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:radial-gradient(circle at top, #ff4d6d, #8b0000);
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    color:white;
+    text-align:center;
+}
+
+/* Hiệu ứng chữ */
+h1{
+    font-size:50px;
+    animation: glow 1.5s infinite alternate, float 3s ease-in-out infinite;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px pink; }
+    to{ text-shadow:0 0 40px gold; }
+}
+
+@keyframes float{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(-15px); }
+}
+
+/* Nút */
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    background:gold;
+    color:#8b0000;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 0 20px yellow;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+/* Lời chúc */
+#wish{
+    margin-top:25px;
+    font-size:24px;
+    max-width:600px;
+    opacity:0;
+    transition:1s;
+    line-height:1.6;
+}
+
+/* Pháo hoa */
+.firework{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{
+        transform:scale(1);
+        opacity:1;
+    }
+    100%{
+        transform:scale(20);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌸 Chúc Mừng Năm Mới Mẹ 🌸</h1>
+<button onclick="celebrate()">Gửi lời chúc đến Mẹ ❤️</button>
+<div id="wish"></div>
+
+<script>
+
+function celebrate(){
+
+    const wishes = [
+        "Mẹ ơi, con chúc mẹ năm mới thật nhiều sức khỏe, luôn vui vẻ và bình an ❤️",
+        "Chúc mẹ một năm mới hạnh phúc, không lo âu, luôn mỉm cười mỗi ngày 🌸",
+        "Con cảm ơn mẹ vì tất cả những hy sinh. Năm mới con sẽ cố gắng nhiều hơn để mẹ tự hào 💖",
+        "Chúc mẹ luôn mạnh khỏe, sống thật lâu bên con và gia đình 🥰",
+        "Năm mới con chỉ mong mẹ luôn an nhiên và hạnh phúc 🌷"
+    ];
+
+    let random = Math.floor(Math.random()*wishes.length);
+    let wishDiv = document.getElementById("wish");
+    wishDiv.innerText = wishes[random];
+    wishDiv.style.opacity = 1;
+
+    createFirework();
+}
+
+/* Tạo pháo hoa */
+function createFirework(){
+    for(let i=0;i<25;i++){
+        let fire = document.createElement("div");
+        fire.classList.add("firework");
+
+        fire.style.left = Math.random()*window.innerWidth + "px";
+        fire.style.top = Math.random()*window.innerHeight + "px";
+        fire.style.background = randomColor();
+
+        document.body.appendChild(fire);
+
+        setTimeout(()=>{
+            fire.remove();
+        },1000);
+    }
+}
+
+/* Random màu */
+function randomColor(){
+    const colors = ["pink","gold","white","#ffccd5","#ffc8dd"];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+</script>
+
+</body>
+</html>
